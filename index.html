@@ -3,12 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script> 
-    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <header
-      class=" header1 w-full border-b border-solid border-slate-100 bg-white"
+      class="header1 w-full border-b border-solid border-slate-100 bg-white"
     >
       <div
         class="top1 flex flex-wrap items-center justify-around gap-4 p-4 md:flex-nowrap"
@@ -35,16 +35,46 @@
         </div>
 
         <div class="hidden items-center gap-3 order-2 lg:flex md:order-0">
-          <button
+          <a
+            href="./login.html"
             class="login1 rounded-lg border border-solid border-blue-600 px-4 py-2 text-sm font-medium text-blue-600 md:px-6 md:text-base"
           >
             Войти
-          </button>
-          <button
+          </a>
+          <a
+            href="./login.html"
             class="reg1 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white md:px-6 md:text-base"
           >
             Зарегистрироваться
-          </button>
+          </a>
+        </div>
+        <div class="relative w-44">
+          <select
+            id="lang-select"
+            class="w-30 appearance-none bg-slate-50 border rounded-xl pl-4 pr-10 py-2.5 text-sm font-semibold text-slate-700 outline-none transition-all duration-200 hover:border-slate-300 hover:bg-white focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10 shadow-sm cursor-pointer"
+          >
+            <option class="rounded-xl" value="ru">🇷🇺 RU</option>
+            <option value="en">🇺🇸 EN</option>
+            <option value="tg">🇹🇯 TJ</option>
+          </select>
+
+          <div
+            class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400"
+          >
+            <svg
+              class="h-4 w-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2.5"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M19 9l-7 7-7-7"
+              />
+            </svg>
+          </div>
         </div>
       </div>
 
@@ -53,9 +83,12 @@
         class="menu1 hidden border-t border-solid border-slate-100 lg:block md:border-t-0"
       >
         <div
-          class="list1 mx-auto flex max-w-7xl flex-col justify-between gap-4 p-4 text-sm font-medium text-slate-700 md:flex-row md:items-center md:gap-2 md:text-base">
+          class="list1 mx-auto flex max-w-7xl flex-col justify-between gap-4 p-4 text-sm font-medium text-slate-700 md:flex-row md:items-center md:gap-2 md:text-base"
+        >
           <a href="./index.html" class="link1 hover:text-blue-600">Главная</a>
-          <a href="./Electronika.html" class="link2 hover:text-blue-600">Электроника</a>
+          <a href="./Electronika.html" class="link2 hover:text-blue-600"
+            >Электроника</a
+          >
           <a href="./obuv.html" class="link3 hover:text-blue-600">Обувь</a>
           <a href="./Odezhda.html" class="link4 hover:text-blue-600">Одежда</a>
           <a href="./mebel.html" class="link5 hover:text-blue-600">Мебель</a>
@@ -63,18 +96,54 @@
           <a href="#" class="link7 hover:text-blue-600">Книги</a>
           <a href="#" class="link8 hover:text-blue-600">Продукты</a>
           <a href="#" class="link9 hover:text-blue-600">Спортивные товары</a>
-          <a href="#" class="link10 hover:text-blue-600">Косметика</a>
+          <a href="./login.html" class="link10 hover:text-blue-600">Lgin</a>
         </div>
       </nav>
     </header>
 
     <script>
+      // Находим кнопку бургера и само меню
       const btn1 = document.getElementById("burger-btn1");
       const menu1 = document.getElementById("nav-menu1");
 
-      btn1.addEventListener("click", () => {
-        menu1.classList.toggle("hidden");
-      });
+      // Проверяем, что элементы существуют, чтобы не было ошибок в консоли
+      if (btn1 && menu1) {
+        btn1.addEventListener("click", () => {
+          // Переключаем класс hidden (открыть/закрыть)
+          menu1.classList.toggle("hidden");
+
+          // Находим полоски внутри кнопки (если ты добавишь туда span для красивой анимации)
+          const lines = btn1.querySelectorAll("span");
+          if (lines.length >= 3) {
+            lines[0].classList.toggle("translate-y-2");
+            lines[0].classList.toggle("rotate-45");
+            lines[1].classList.toggle("opacity-0");
+            lines[2].classList.toggle("-translate-y-2");
+            lines[2].classList.toggle("-rotate-45");
+          }
+        });
+
+        // Автоматически закрываем меню при клике на любую ссылку (удобно для мобилок)
+        const links = menu1.querySelectorAll("a");
+        links.forEach((link) => {
+          link.addEventListener("click", () => {
+            if (
+              !menu1.classList.contains("hidden") &&
+              window.innerWidth < 768
+            ) {
+              menu1.classList.add("hidden");
+
+              // Сбрасываем анимацию крестика обратно в бургер
+              const lines = btn1.querySelectorAll("span");
+              if (lines.length >= 3) {
+                lines[0].classList.remove("translate-y-2", "rotate-45");
+                lines[1].classList.remove("opacity-0");
+                lines[2].classList.remove("-translate-y-2", "-rotate-45");
+              }
+            }
+          });
+        });
+      }
     </script>
 
     <section
@@ -93,11 +162,12 @@
       >
         Начать покупки
       </button>
-      <button
+      <a
+        href="./login.html"
         class="login1 absolute top-60 left-52 rounded-lg border border-solid border-blue-600 px-4 py-2 text-sm font-medium text-blue-600 md:px-6 md:text-base"
       >
         Войти
-      </button>
+      </a>
     </section>
 
     <section class="section1 bg-slate-50 p-6 md:p-12">
@@ -105,10 +175,14 @@
         class="container1 mx-auto flex max-w-7xl flex-col items-center justify-between gap-8 md:flex-row md:gap-12"
       >
         <div class="content1 flex w-full flex-col gap-6 md:w-1/2">
-          <h2 class="title1 text-2xl font-bold text-blue-600 md:text-4xl">
+          <h2
+            class="title1 text-2xl font-bold text-blue-600 md:text-4xl hover:text-5xl text-blue-900"
+          >
             Больше, чем просто шопинг
           </h2>
-          <p class="text1 text-sm leading-relaxed text-slate-600 md:text-base">
+          <p
+            class="text1 text-sm leading-relaxed text-slate-600 md:text-base hover:text-blue-600"
+          >
             MegaMall — это современное пространство, созданное для комфортного
             отдыха и покупок всей семьей. Наш комплекс предлагает уникальный
             уровень сервиса и заботы о каждом посетителе, делая каждое ваше
@@ -137,8 +211,14 @@
 
         <div class="image-box1 order-first w-full md:order-3 md:w-1/2">
           <div
-            class="img1 h-64 w-full rounded-2xl shadow-sm bg-[url('https://lh3.googleusercontent.com/aida-public/AB6AXuBi4Etn3uz6HrBmWA8b1sAUWK9DKv2khO43SJ22P1eU4-pKswgmU0xTJ-OGjWEmQIs_EkkadciP0HiW0rMlyElky056K6_rPC9ydvFPtpjsl6cV3mC1IlwlMgxt-L9-L3A1DobO3_2A5BzeZFZ-hj-x9WeGnH8acO0zzr4PXb62E_KW7AzJL19rfRWOxBRt9lmRgFur1xLW4tW5Ylm-3jS_f5z5DnJbb04EL5v70gt8U_gvrQUwRFx6RO4ltz4Wb44meMD21FLAiRc6')] bg-cover bg-center md:h-96"
-          ></div>
+            class="img1 h-64 w-full rounded-2xl shadow-sm bg-cover bg-center md:h-96"
+          >
+            <img
+              class="w-full h-full transform transition-all duration-300 scale-100 hover:scale-110"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBi4Etn3uz6HrBmWA8b1sAUWK9DKv2khO43SJ22P1eU4-pKswgmU0xTJ-OGjWEmQIs_EkkadciP0HiW0rMlyElky056K6_rPC9ydvFPtpjsl6cV3mC1IlwlMgxt-L9-L3A1DobO3_2A5BzeZFZ-hj-x9WeGnH8acO0zzr4PXb62E_KW7AzJL19rfRWOxBRt9lmRgFur1xLW4tW5Ylm-3jS_f5z5DnJbb04EL5v70gt8U_gvrQUwRFx6RO4ltz4Wb44meMD21FLAiRc6"
+              alt="photo"
+            />
+          </div>
         </div>
       </div>
     </section>
@@ -146,10 +226,10 @@
     <section class="p-6 md:p-12">
       <div class="cards flex flex-wrap justify-center gap-6">
         <div
-          class="casr1 w-full overflow-hidden rounded-2xl border border-solid border-slate-200 bg-white shadow-sm md:w-[30%]"
+          class="casr1 transform transition-all duration-300 scale-100 hover:scale-110 w-full overflow-hidden rounded-2xl border border-solid border-slate-200 bg-white shadow-sm md:w-[30%]"
         >
           <div
-            class="img1 h-56 w-full bg-[url('https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=600')] bg-cover bg-center"
+            class="transform transition-all duration-300 scale-100 hover:scale-110 img1 h-56 w-full bg-[url('https://lh3.googleusercontent.com/aida-public/AB6AXuCbWL_4aj3oHjWOPG-7nyxPGP7JPWpCkZ-Z7lOgYrVA9L0kYTRVrr9wzkRHrem497PKeqT4BTA2UeAVApDwsbf7v_vfc5nrJzBfOSeX4kvQVHt6eKZXilDR-1rHOU_85zUfeHeZFKAu3hY9TYjeHsT7WXkQIAQu0KPxU6XwCtbTnO35_9JQGlSWYmaH-2YFBj-4JGaJVsqN7GcRFTlirL1hQk4oVkFCuwbNiKUAOAhn7a7sbYBUOhskuyRMJerMRKwcZvZ3cXcFuX5t?w=600')] bg-cover bg-center"
           ></div>
           <div class="box1 flex flex-col gap-4 p-6">
             <h3 class="title1 text-xl font-bold text-slate-800">Электроника</h3>
@@ -158,17 +238,17 @@
               производителей.
             </p>
             <button
-              class="btn1 mt-2 w-full rounded-lg border border-solid border-blue-600 py-2.5 text-sm font-medium text-blue-600 transition-colors hover:bg-blue-50"
+              class="transform transition-all duration-300 scale-100 hover:scale-110 btn1 mt-2 w-full rounded-lg border border-solid border-blue-600 py-2.5 text-sm font-medium text-blue-600 transition-colors hover:bg-blue-50"
             >
               Перейти
             </button>
           </div>
         </div>
         <div
-          class="casr1 w-full overflow-hidden rounded-2xl border border-solid border-slate-200 bg-white shadow-sm md:w-[30%]"
+          class="transform transition-all duration-300 scale-100 hover:scale-110 casr1 w-full overflow-hidden rounded-2xl border border-solid border-slate-200 bg-white shadow-sm md:w-[30%]"
         >
           <div
-            class="img1 h-56 w-full bg-[url('https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=600')] bg-cover bg-center"
+            class="transform transition-all duration-300 scale-100 hover:scale-110 img1 h-56 w-full bg-[url('https://lh3.googleusercontent.com/aida-public/AB6AXuA_KMiBkl38-K6qk6uNsmyJoSoy6qrLnz4Iu_VSAQ1vPdVLl1yPPsO56WZD66FFq4Mw-RlOrknomjoUqKCdjcalCGOHEAi1otAv1kEP4WsTkcG2KRL03apTM_mWcrdUNsEvCR8g4NkSu7UzZbHOwhCc92NL-7ftTmBO0l7AG_UrhI_0D2UjVfPZJPJg47yfSqCshInF3HSor2tT05gQkzr2aLyEIWvNdvMtz_p4BeWoqzcTZzHhp0Z2QhVyYhvlj3qxds9onGLz_7Pu?w=600')] bg-cover bg-center"
           ></div>
           <div class="box1 flex flex-col gap-4 p-6">
             <h3 class="title1 text-xl font-bold text-slate-800">Одежда</h3>
@@ -177,17 +257,17 @@
               производителей.
             </p>
             <button
-              class="btn1 mt-2 w-full rounded-lg border border-solid border-blue-600 py-2.5 text-sm font-medium text-blue-600 transition-colors hover:bg-blue-50"
+              class="transform transition-all duration-300 scale-100 hover:scale-110 btn1 mt-2 w-full rounded-lg border border-solid border-blue-600 py-2.5 text-sm font-medium text-blue-600  hover:bg-blue-50"
             >
               Перейти
             </button>
           </div>
         </div>
         <div
-          class="casr1 w-full overflow-hidden rounded-2xl border border-solid border-slate-200 bg-white shadow-sm md:w-[30%]"
+          class="transform transition-all duration-300 scale-100 hover:scale-110 casr1 w-full overflow-hidden rounded-2xl border border-solid border-slate-200 bg-white shadow-sm md:w-[30%]"
         >
           <div
-            class="img1 h-56 w-full bg-[url('https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=600')] bg-cover bg-center"
+            class="transform transition-all duration-300 scale-100 hover:scale-110 img1 h-56 w-full bg-[url('https://lh3.googleusercontent.com/aida-public/AB6AXuD0JMx_CZjaISbqELMPoJuqKKpWX3WcGE_14b4IOuIMINg1UpU6fWZWEGdX7YJcln2GWM7N4FKzGEws_XvyF8KZRMsgwSIVtkQ4D5fw7fRuv_uMblZhMwmEzY4QN_v84Ma3D8CO3Y2MVbnT2QtYml7AsG9G22D9j8ZBw-P48Xw7DbUYP8qiAIwn5eIqejINqqsRktt_7OPhuJ9QfOizVrMM2mf9dAnveW-LzHSdfQqNXWEOihi-NkSFISObq5if73OLCAlzss28MHz4?w=600')] bg-cover bg-center"
           ></div>
           <div class="box1 flex flex-col gap-4 p-6">
             <h3 class="title1 text-xl font-bold text-slate-800">Обувь</h3>
@@ -196,17 +276,17 @@
               производителей.
             </p>
             <button
-              class="btn1 mt-2 w-full rounded-lg border border-solid border-blue-600 py-2.5 text-sm font-medium text-blue-600 transition-colors hover:bg-blue-50"
+              class="transform transition-all duration-300 scale-100 hover:scale-110 btn1 mt-2 w-full rounded-lg border border-solid border-blue-600 py-2.5 text-sm font-medium text-blue-600 transition-colors hover:bg-blue-50"
             >
               Перейти
             </button>
           </div>
         </div>
         <div
-          class="casr1 w-full overflow-hidden rounded-2xl border border-solid border-slate-200 bg-white shadow-sm md:w-[30%]"
+          class="transform transition-all duration-300 scale-100 hover:scale-110 casr1 w-full overflow-hidden rounded-2xl border border-solid border-slate-200 bg-white shadow-sm md:w-[30%]"
         >
           <div
-            class="img1 h-56 w-full bg-[url('https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=600')] bg-cover bg-center"
+            class="transform transition-all duration-300 scale-100 hover:scale-110 img1 h-56 w-full bg-[url('https://lh3.googleusercontent.com/aida-public/AB6AXuDxwOdVeyZo_meWl1Ezldlz23yrQloduzbGCCzpP0nCGJfgf1ZUoKb_A44DtFAPu3wSq8r2sT6FoGM9-F0nEeKFUHlF7wwuidTRBWfCS6ukDtGUrFCdu1BHM-UX6DSeVyGFdcy7ItI4MOs55EhHoJIVLTXZpPqMrMYrvk7PMH0-YWudOS8sQqnB63RzK2fAn2KV48dmCDIFww6GRyQg6gVbE_fjk0N6HdJFirfaBnmwQMr67bvxuQbLPUIn7K-2Mg4VzmkuP90SdOPX?w=600')] bg-cover bg-center"
           ></div>
           <div class="box1 flex flex-col gap-4 p-6">
             <h3 class="title1 text-xl font-bold text-slate-800">Мебель</h3>
@@ -215,17 +295,17 @@
               производителей.
             </p>
             <button
-              class="btn1 mt-2 w-full rounded-lg border border-solid border-blue-600 py-2.5 text-sm font-medium text-blue-600 transition-colors hover:bg-blue-50"
+              class="btn1 transform transition-all duration-300 scale-100 hover:scale-110 mt-2 w-full rounded-lg border border-solid border-blue-600 py-2.5 text-sm font-medium text-blue-600 transition-colors hover:bg-blue-50"
             >
               Перейти
             </button>
           </div>
         </div>
         <div
-          class="casr1 w-full overflow-hidden rounded-2xl border border-solid border-slate-200 bg-white shadow-sm md:w-[30%]"
+          class="transform transition-all duration-300 scale-100 hover:scale-110 casr1 w-full overflow-hidden rounded-2xl border border-solid border-slate-200 bg-white shadow-sm md:w-[30%]"
         >
           <div
-            class="img1 h-56 w-full bg-[url('https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=600')] bg-cover bg-center"
+            class="transform transition-all duration-300 scale-100 hover:scale-110 img1 h-56 w-full bg-[url('https://lh3.googleusercontent.com/aida-public/AB6AXuDbCkMpy7idpEvdnkYl9kMyjf4N0Kc8MytY7sfvvNLujhRP6RTzZHwnhF81YlhQTzh55IK44zybxfCtM7eLw2i5wuXsGQy6N2xzWqIlQtTpGt0nb9PMziYJWOr9TToI1DTh0-nrRBv-iVPdIALX_jPp35vgP2oe3fw9_xxhGODK6xYGujmJFYMvVybWVYQ1JkBlO-ifak3JYWJ3sPxaybCUG5nNXLCa2Pw0SIf5Omx977gmaMmkOpxiRTD7tKobacqpWn1rKJ85jpll?w=600')] bg-cover bg-center"
           ></div>
           <div class="box1 flex flex-col gap-4 p-6">
             <h3 class="title1 text-xl font-bold text-slate-800">Игрушки</h3>
@@ -234,17 +314,17 @@
               производителей.
             </p>
             <button
-              class="btn1 mt-2 w-full rounded-lg border border-solid border-blue-600 py-2.5 text-sm font-medium text-blue-600 transition-colors hover:bg-blue-50"
+              class="transform transition-all duration-300 scale-100 hover:scale-110 btn1 mt-2 w-full rounded-lg border border-solid border-blue-600 py-2.5 text-sm font-medium text-blue-600 transition-colors hover:bg-blue-50"
             >
               Перейти
             </button>
           </div>
         </div>
         <div
-          class="casr1 w-full overflow-hidden rounded-2xl border border-solid border-slate-200 bg-white shadow-sm md:w-[30%]"
+          class="transform transition-all duration-300 scale-100 hover:scale-110 casr1 w-full overflow-hidden rounded-2xl border border-solid border-slate-200 bg-white shadow-sm md:w-[30%]"
         >
           <div
-            class="img1 h-56 w-full bg-[url('https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=600')] bg-cover bg-center"
+            class="transform transition-all duration-300 scale-100 hover:scale-110 img1 h-56 w-full bg-[url('https://lh3.googleusercontent.com/aida-public/AB6AXuAPM3izK_QAafDmkXqEtgvvAuKy6YwcxuiAx6ycM3nfGUot2QdpGSeJg9q5GKdG9YFtFiijzFtFFdl1DQ3iVhqljjwH6LLWSUZnqLTDCFvwDIGKZyPA3_7B4hQ3zImxRdiMmt61thTyyEdYItjpQRySprfZh_b3lvNbqCJxzHpY6Slkp5E-TCnaf8hScMBjip5z8ZNQ1Y1Xwv0mFDO7_ns1GzCdB25jvxhCCZFcch-_DtdJC5oWBX-BZt4Px6IMxF3p3DvBqeEwNIbr?w=600')] bg-cover bg-center"
           ></div>
           <div class="box1 flex flex-col gap-4 p-6">
             <h3 class="title1 text-xl font-bold text-slate-800">Книги</h3>
@@ -253,7 +333,7 @@
               производителей.
             </p>
             <button
-              class="btn1 mt-2 w-full rounded-lg border border-solid border-blue-600 py-2.5 text-sm font-medium text-blue-600 transition-colors hover:bg-blue-50"
+              class="transform transition-all duration-300 scale-100 hover:scale-110 btn1 mt-2 w-full rounded-lg border border-solid border-blue-600 py-2.5 text-sm font-medium text-blue-600 transition-colors hover:bg-blue-50"
             >
               Перейти
             </button>

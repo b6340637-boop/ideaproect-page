@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Log in</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body>
+    <header
+      class="header1 w-full border-b border-solid border-slate-100 bg-white"
+    >
+      <div
+        class="top1 flex flex-wrap items-center justify-around gap-4 p-4 md:flex-nowrap"
+      >
+        <div class="box1 flex items-center gap-3">
+          <button id="burger-btn1" class="btn1 block text-slate-700 md:hidden">
+            <svg
+              class="h-6 w-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16"
+              ></path>
+            </svg>
+          </button>
+          <div class="logo1 text-2xl font-bold tracking-wide text-blue-800">
+            MegaMall
+          </div>
+        </div>
+
+        <div class="hidden items-center gap-3 order-2 lg:flex md:order-0">
+          <button
+            class="login1 rounded-lg border border-solid border-blue-600 px-4 py-2 text-sm font-medium text-blue-600 md:px-6 md:text-base"
+          >
+            Войти
+          </button>
+          <button
+            class="reg1 rounded-lg bg-blue-600 py-2 text-sm font-medium text-white md:px-6 md:text-base"
+          >
+            Зарегистрироваться
+          </button>
+        </div>
+        <div class="relative w-44">
+          <select
+            id="lang-select"
+            class="w-30 appearance-none bg-slate-50 border rounded-xl pl-4 pr-10 py-2.5 text-sm font-semibold text-slate-700 outline-none transition-all duration-200 hover:border-slate-300 hover:bg-white focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10 shadow-sm cursor-pointer"
+          >
+            <option class="rounded-xl" value="ru">🇷🇺 RU</option>
+            <option value="en">🇺🇸 EN</option>
+            <option value="tg">🇹🇯 TJ</option>
+          </select>
+
+          <div
+            class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400"
+          ></div>
+        </div>
+      </div>
+
+      <nav
+        id="nav-menu1"
+        class="menu1 hidden border-t border-solid border-slate-100 lg:block md:border-t-0"
+      >
+        <div
+          class="list1 mx-auto flex max-w-7xl flex-col justify-between gap-4 p-4 text-sm font-medium text-slate-700 md:flex-row md:items-center md:gap-2 md:text-base"
+        >
+          <a href="./index.html" class="link1 hover:text-blue-600">Главная</a>
+          <a href="./Electronika.html" class="link2 hover:text-blue-600"
+            >Электроника</a
+          >
+          <a href="./obuv.html" class="link3 hover:text-blue-600">Обувь</a>
+          <a href="./Odezhda.html" class="link4 hover:text-blue-600">Одежда</a>
+          <a href="./mebel.html" class="link5 hover:text-blue-600">Мебель</a>
+          <a href="#" class="link6 hover:text-blue-600">Игрушки</a>
+          <a href="#" class="link7 hover:text-blue-600">Книги</a>
+          <a href="#" class="link8 hover:text-blue-600">Продукты</a>
+          <a href="#" class="link9 hover:text-blue-600">Спортивные товары</a>
+          <a href="./login.html" class="link10 hover:text-blue-600">Log in</a>
+        </div>
+      </nav>
+    </header>
+    <script>
+      // Находим кнопку бургера и само меню
+      const btn1 = document.getElementById("burger-btn1");
+      const menu1 = document.getElementById("nav-menu1");
+
+      // Проверяем, что элементы существуют, чтобы не было ошибок в консоли
+      if (btn1 && menu1) {
+        btn1.addEventListener("click", () => {
+          // Переключаем класс hidden (открыть/закрыть)
+          menu1.classList.toggle("hidden");
+
+          // Находим полоски внутри кнопки (если ты добавишь туда span для красивой анимации)
+          const lines = btn1.querySelectorAll("span");
+          if (lines.length >= 3) {
+            lines[0].classList.toggle("translate-y-2");
+            lines[0].classList.toggle("rotate-45");
+            lines[1].classList.toggle("opacity-0");
+            lines[2].classList.toggle("-translate-y-2");
+            lines[2].classList.toggle("-rotate-45");
+          }
+        });
+
+        // Автоматически закрываем меню при клике на любую ссылку (удобно для мобилок)
+        const links = menu1.querySelectorAll("a");
+        links.forEach((link) => {
+          link.addEventListener("click", () => {
+            if (
+              !menu1.classList.contains("hidden") &&
+              window.innerWidth < 768
+            ) {
+              menu1.classList.add("hidden");
+
+              // Сбрасываем анимацию крестика обратно в бургер
+              const lines = btn1.querySelectorAll("span");
+              if (lines.length >= 3) {
+                lines[0].classList.remove("translate-y-2", "rotate-45");
+                lines[1].classList.remove("opacity-0");
+                lines[2].classList.remove("-translate-y-2", "-rotate-45");
+              }
+            }
+          });
+        });
+      }
+    </script>
+    <div class="flex items-center justify-center p-4">
+      <div
+        class="w-full max-w-8xl max-h-full rounded-2xl bg-white p-6 shadow-xl sm:p-8"
+      >
+        <h2 class="mb-6 text-2xl font-bold text-gray-800">Registration</h2>
+
+        <form class="space-y-5">
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div class="flex flex-col gap-1.5">
+              <label class="text-sm font-medium text-gray-700">Full Name</label>  
+              <input
+                type="text"
+                placeholder="E.g: John Smith"
+                class="w-full rounded-lg border border-gray-300 px-4 py-2 text-gray-800 placeholder-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100 transition-all"
+              />
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label class="text-sm font-medium text-gray-700">Username</label>
+              <input
+                type="text"
+                placeholder="johnWC98"
+                class="w-full rounded-lg border border-gray-300 px-4 py-2 text-gray-800 placeholder-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100 transition-all"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div class="flex flex-col gap-1.5">
+              <label class="text-sm font-medium text-gray-700">Email</label>
+              <input
+                type="email"
+                placeholder="johnsmith@hotmail.com"
+                class="w-full rounded-lg border border-gray-300 px-4 py-2 text-gray-800 placeholder-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100 transition-all"
+              />
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label class="text-sm font-medium text-gray-700"
+                >Phone Number</label
+              >
+              <input
+                type="text"
+                placeholder="012-345-6789"
+                class="w-full rounded-lg border border-gray-300 px-4 py-2 text-gray-800 placeholder-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100 transition-all"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div class="flex flex-col gap-1.5">
+              <label class="text-sm font-medium text-gray-700">Password</label>
+              <input
+                type="password"
+                placeholder="*******"
+                class="w-full rounded-lg border border-gray-300 px-4 py-2 text-gray-800 placeholder-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100 transition-all"
+              />
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label class="text-sm font-medium text-gray-700"
+                >Confirm Password</label
+              >
+              <input
+                type="password"
+                placeholder="*******"
+                class="w-full rounded-lg border border-gray-300 px-4 py-2 text-gray-800 placeholder-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100 transition-all"
+              />
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <label class="text-sm font-medium text-gray-700">Gender</label>
+            <div
+              class="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6"
+            >
+              <label
+                class="flex items-center gap-2 text-sm text-gray-600 cursor-pointer select-none"
+              >
+                <input
+                  type="radio"
+                  name="gender"
+                  class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500"
+                />
+                Male
+              </label>
+              <label
+                class="flex items-center gap-2 text-sm text-gray-600 cursor-pointer select-none"
+              >
+                <input
+                  type="radio"
+                  name="gender"
+                  class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500"
+                />
+                Female
+              </label>
+              <label
+                class="flex items-center gap-2 text-sm text-gray-600 cursor-pointer select-none"
+              >
+                <input
+                  type="radio"
+                  name="gender"
+                  class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500"
+                />
+                Prefer not to say
+              </label>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full mt-2 rounded-lg bg-blue-600 px-4 py-2.5 text-center text-sm font-semibold text-white shadow-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all active:scale-[0.98]"
+          >
+            Register
+          </button>
+        </form>
+      </div>
+    </div>
+    <script>
+      document
+        .querySelector("form")
+        .addEventListener("submit", function (event) {
+          // 1. Отменяем перезагрузку страницы при отправке формы
+          event.preventDefault();
+
+          // 2. Находим все текстовые инпуты по очереди, как они идут в твоем HTML
+          const inputs = this.querySelectorAll(
+            'input[type="text"], input[type="email"], input[type="password"]',
+          );
+
+          const fullName = inputs[0].value.trim();
+          const username = inputs[1].value.trim();
+          const email = inputs[2].value.trim();
+          const phone = inputs[3].value.trim();
+          const password = inputs[4].value;
+          const confirmPassword = inputs[5].value;
+
+          // 3. Находим выбранную радио-кнопку (гендер)
+          const checkedGenderRadio = this.querySelector(
+            'input[name="gender"]:checked',
+          );
+          // Если ни один чекбокс не выбран, ставим значение по умолчанию
+          const gender = checkedGenderRadio
+            ? checkedGenderRadio.parentElement.textContent.trim()
+            : "Не указан";
+
+          // 4. Проверяем, чтобы все важные поля были заполнены
+          if (!fullName || !username || !email || !phone || !password) {
+            alert("Пожалуйста, заполните все поля формы!");
+            return;
+          }
+
+          // 5. Проверяем совпадение паролей
+          if (password !== confirmPassword) {
+            alert("Ошибка: Пароли не совпадают!");
+            return;
+          }
+
+          // 6. Формируем сообщение об успешной отправке
+          const message = `
+      🎉 Регистрация успешна завершена!
+      
+      Пользователь: ${fullName} (${username})
+      Пол: ${gender}
+      
+      📬 Сообщение с подтверждением отправлено на:
+       Email: ${email}
+       Номер телефона: ${phone}
+    `;
+
+          // 7. Выводим уведомление на экран
+          alert(message);
+
+          // 8. Очищаем форму для нового ввода
+          this.reset();
+        });
+    </script>
+    <footer class="footer1 bg-slate-800 p-6 text-white lg:p-12">
+      <div
+        class="container1 mx-auto mb-8 flex flex-col justify-between gap-8 lg:flex-row lg:gap-4"
+      >
+        <div class="box1 flex w-full flex-col gap-3 lg:w-[30%]">
+          <h4
+            class="title1 text-base font-bold uppercase tracking-wider text-slate-200"
+          >
+            Компания
+          </h4>
+          <p class="text1 text-sm leading-relaxed text-slate-400">
+            Текст о нашей компании и полезных ресурсах для детей.
+          </p>
+        </div>
+
+        <div class="box2 flex w-full flex-col gap-3 lg:w-[20%]">
+          <h4
+            class="title2 text-base font-bold uppercase tracking-wider text-slate-200"
+          >
+            Инфо
+          </h4>
+          <div class="list1 flex flex-col gap-2 text-sm text-slate-400">
+            <a href="#" class="link1 hover:text-white">О нас</a>
+            <a href="#" class="link2 hover:text-white">Контакты</a>
+            <a href="#" class="link3 hover:text-white">Вакансии</a>
+          </div>
+        </div>
+
+        <div class="box3 flex w-full flex-col gap-3 lg:w-[20%]">
+          <h4
+            class="title3 text-base font-bold uppercase tracking-wider text-slate-200"
+          >
+            Темы
+          </h4>
+          <div class="list2 flex flex-col gap-2 text-sm text-slate-400">
+            <a href="#" class="link4 hover:text-white">Курсы</a>
+            <a href="#" class="link5 hover:text-white">Уроки</a>
+            <a href="#" class="link6 hover:text-white">Чат</a>
+          </div>
+        </div>
+
+        <div class="box4 flex w-full flex-col gap-3 lg:w-[20%]">
+          <h4
+            class="title4 text-base font-bold uppercase tracking-wider text-slate-200"
+          >
+            Услуги
+          </h4>
+          <div class="list3 flex flex-col gap-2 text-sm text-slate-400">
+            <span class="text2">1. Обучение</span>
+            <span class="text3">2. Консультации</span>
+            <span class="text4">3. Программирование</span>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="bottom1 border-t border-solid border-slate-700 pt-6 text-center text-xs text-slate-400"
+      >
+        © 2026 Название компании. Все права защищены.
+      </div>
+    </footer>
+  </body>
+</html>

@@ -3,22 +3,36 @@
 }
 .sect2 {
   background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuBDfAW73iCaZkJXo0tWdm7i1wpeFtEFVS-iNC8kyMyHaKAYmCZuoSU5bWL39LVRzQBB6cAkMbR1FtG5wdklzBWsU7jZ1mehyIgAAqpiBx4SQBtCetwKQUJbJElcJcq5CON69p27EDyLMeb7F5zx46pTFCaslGwBvvocTWEgGi2tYeCjJnf_WhBSMs2nmRebioGvPEAptDZWcQv3cGj1EtRTJFe8WJSl7QaGRf5fCK4dm7Zjd-k2zjSvByKM6nFlcplvz1H7kD9Tqy7K);
-  height: 300px;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
 }
 .sect3 {
   background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuBYzn6mnNbiYEiDZdQfCFnJQTA9YkVNj7cFIQnHU_2hOKx3dlfIFENU_v-Iyu00_GiLUBSis88gQd51oDkiOQRADDLysJ5newAO3yv825VhpnAcMRj3u7VpQQyCWY523dCFSNrQdhtcMcvUbXCghJgvshESiLoxn7f2lcqHBTH7UFsmsvxFMhavrCWnAusbtFGfSSnZdPPk31Fdep4N0bK2KZksd2V6hb9DUpqzk8f8j-3v2hJk74HMuaH8jx4cQ5-MNyTcNAmefCeP);
-  height: 280px;
-  background: cover;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
 }
 .sect4 {
   background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuBL8TqCqWtg9D-gRQffDidSfcmo-iL2BbLdT8G80HuFLng_yDcwcbUYX6Edb5oUfslpid6B8iPygkYLO2BJm7uBwFdWXfXbvR1tO_WxDRryuGiuWQIoSwiDKTXVaEtEKEV61uDqLlyWkIyyPnhj1TAhqP2gkCUOKBmlioohhzsCRW9-n4r_VvzZZ2kA1BwOpwTBTQmacybr6Cbndc0mNMfITYxTXCo08oYkGYvcfGX7L33zX1fsi7RcnCf8NviTbEeW82G-h4kjFgck);
-  height: 280px;
-  background: cover;
-  width: 100%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  height: 350px;
+
 }
 .sect5 {
   background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuDfVuPcmlC63R5YUWRFszs01JdMW5SaaS4ROzvYKPxl-AnaYCcbAFIeU90Ss1nxMlu1Q3Zu1IHc6I_U3OpxldKfkRJjjU4I8AVGf-SX5OPx4R4g5oh2DybeHlYnGTxF2mwFQKz-0vuDtCbFAE7-026pAKkN1ASwsJSxnGX2tAeD5p32vt_t6FmLI7imNgIRAd7z3C_JlsrgFejdsVk2OsoWgD2K4oeexgip3TsSir0Zn4OJfDlZ01GPgM8d7-JxANSUVi-zi5ykgav5);
-  height: 280px;
-  background: cover;
-  width: 100%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+.sect44{
+  display: grid;
+  width: 90%;
+  margin-top: 0px;
+  grid-template-columns: repeat(3,1fr);
+  gap: 30px;
+ 
+  margin: auto;
 }
